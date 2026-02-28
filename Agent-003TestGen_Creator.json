@@ -1,0 +1,250 @@
+{
+  "name": "Agent-003TestGen_Creator",
+  "nodes": [
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -288,
+        -176
+      ],
+      "id": "e85c1917-c86e-493f-b179-129928a2e34b",
+      "name": "When chat message received",
+      "webhookId": "435e0afa-cb62-4728-9b69-1d6f2e9bb7c0"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Read the signup section on the Party Kit google doc and Create the Test case for it\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -16,
+        -176
+      ],
+      "id": "ccb00454-c46e-410c-a4b7-08a7799ff621",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "documentURL": "https://docs.google.com/document/d/1PPByGGvW_0kJwiQNXIQyNicoa-27tyHALJOasBZmqRg/edit?usp=sharing"
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        64,
+        48
+      ],
+      "id": "0e7a1403-9f90-4523-8f51-74047c3ab553",
+      "name": "Functional Requirement Doc",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "9taoE7ZWyZjIeeGL",
+          "name": "Google Docs account 3"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "15Z8j6a3B4uH8fFFlekE0WmXqXJT7gUCJDFufvrDK25w",
+          "mode": "list",
+          "cachedResultName": "TestcaseGenExcel",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15Z8j6a3B4uH8fFFlekE0WmXqXJT7gUCJDFufvrDK25w/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/15Z8j6a3B4uH8fFFlekE0WmXqXJT7gUCJDFufvrDK25w/edit#gid=0"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Summary": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Summary', ``, 'string') }}",
+            "Description": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Description', ``, 'string') }}",
+            "Preconditions": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Preconditions', ``, 'string') }}",
+            "Test Steps": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Test_Steps', ``, 'string') }}",
+            "Expected Results": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Expected_Results', ``, 'string') }}",
+            "Priority": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Priority', ``, 'string') }}",
+            "Requirement Traceability": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Requirement_Traceability', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Summary"
+          ],
+          "schema": [
+            {
+              "id": "Summary",
+              "displayName": "Summary",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Preconditions",
+              "displayName": "Preconditions",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Test Steps",
+              "displayName": "Test Steps",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Expected Results",
+              "displayName": "Expected Results",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Priority",
+              "displayName": "Priority",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            },
+            {
+              "id": "Requirement Traceability",
+              "displayName": "Requirement Traceability",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        192,
+        48
+      ],
+      "id": "e53d0974-b201-4741-9824-2dc94e8cda80",
+      "name": "Update to Sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "yBSpgTKYYDYUcEZ4",
+          "name": "Google Sheets account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1,
+      "position": [
+        -64,
+        48
+      ],
+      "id": "06426d68-feb5-4e8f-a1b4-2d6b639b2b7d",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "JO63PblRAH2Xzy9F",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Functional Requirement Doc": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update to Sheet": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "f39c78f8-2003-4289-801f-54e3c45dbfae",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "f7ad36e7000b0297b0401b7245e48ef8b2a73ad2adb21be1a2da6cb353d3026e"
+  },
+  "id": "SrMA9uopcwbyU2Bg",
+  "tags": []
+}
